@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Concept Artist Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#0f1115;
+  --panel:#171a21;
+  --line:#2a2e39;
+  --text:#e6e8ee;
+  --sub:#9aa0b3;
+  --accent:#5da9ff;
+}
+
+*{box-sizing:border-box;font-family:Inter, Pretendard, Arial, sans-serif;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ===== Layout ===== */
+.wrapper{
+  max-width:1300px;
+  margin:auto;
+  padding:40px;
+}
+
+header{
+  display:flex;
+  gap:40px;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding-bottom:30px;
+  margin-bottom:40px;
+}
+
+/* ===== Profile ===== */
+.profile-img{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:#222;
+  object-fit:cover;
+}
+
+.profile-info h1{
+  margin:0;
+  font-size:28px;
+}
+.profile-info p{
+  margin:6px 0;
+  color:var(--sub);
+}
+
+.profile-controls{
+  margin-top:10px;
+}
+.profile-controls input{
+  display:none;
+}
+.profile-controls label{
+  font-size:13px;
+  color:var(--accent);
+  cursor:pointer;
+}
+
+/* ===== Gallery ===== */
+.controls{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.controls input{display:none;}
+.btn{
+  padding:8px 14px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:6px;
+  cursor:pointer;
+}
+.btn:hover{border-color:var(--accent);}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.card img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  cursor:pointer;
+}
+
+.card .info{
+  padding:12px;
+  font-size:13px;
+  color:var(--sub);
+}
+
+/* ===== Viewer ===== */
+.viewer{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.viewer img{
+  max-width:90%;
+  max-height:90%;
+  transform:scale(1);
+}
+
+.viewer-controls{
+  position:absolute;
+  bottom:30px;
+  display:flex;
+  gap:10px;
+}
+.viewer-controls button{
+  padding:8px 14px;
+  border:none;
+  border-radius:6px;
+  background:#222;
+  color:#fff;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+<header>
+  <img class="profile-img" id="profileImg" src="">
+  <div class="profile-info">
+    <h1 contenteditable="true">Your Name</h1>
+    <p contenteditable="true">Concept Artist · Environment / Character</p>
+    <p contenteditable="true">Tool : Photoshop · Blender · Procreate</p>
+    <div class="profile-controls">
+      <label for="profileUpload">프로필 이미지 변경</label>
+      <input type="file" id="profileUpload" accept="image/*">
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <h2>Portfolio</h2>
+  <label class="btn" for="imgUpload">이미지 추가</label>
+  <input type="file" id="imgUpload" accept="image/*" multiple>
+</div>
+
+<div class="gallery" id="gallery"></div>
+
+</div>
+
+<!-- Viewer -->
+<div class="viewer" id="viewer">
+  <img id="viewerImg">
+  <div class="viewer-controls">
+    <button onclick="zoom(1.1)">+</button>
+    <button onclick="zoom(0.9)">−</button>
+    <button onclick="closeViewer()">닫기</button>
+  </div>
+</div>
+
+<script>
+const gallery = document.getElementById("gallery");
+const imgUpload = document.getElementById("imgUpload");
+const viewer = document.getElementById("viewer");
+const viewerImg = document.getElementById("viewerImg");
+let scale = 1;
+
+/* Add Images */
+imgUpload.addEventListener("change", e=>{
+  [...e.target.files].forEach(file=>{
+    const url = URL.createObjectURL(file);
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <img src="${url}">
+      <div class="info" contenteditable="true">Artwork Title · 2026</div>
+    `;
+    card.querySelector("img").onclick = ()=>openViewer(url);
+    gallery.appendChild(card);
+  });
+});
+
+/* Viewer */
+function openViewer(src){
+  scale = 1;
+  viewerImg.style.transform = "scale(1)";
+  viewerImg.src = src;
+  viewer.style.display="flex";
+}
+function closeViewer(){
+  viewer.style.display="none";
+}
+function zoom(v){
+  scale *= v;
+  viewerImg.style.transform = `scale(${scale})`;
+}
+
+/* Profile image */
+document.getElementById("profileUpload").addEventListener("change",e=>{
+  const file = e.target.files[0];
+  if(file){
+    document.getElementById("profileImg").src = URL.createObjectURL(file);
+  }
+});
+</script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Concept Artist Portfolio</title>
+</head>
+<body>
+  <h1>My Portfolio</h1>
+  <img src="images/art1.jpg" width="400">
+</body>
+</html>
